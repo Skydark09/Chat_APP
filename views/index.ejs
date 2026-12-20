@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h3>All Chats</h3>
+    <form method="get" action="/chats/new">
+        <button type="submit" >New Chat</button>
+    </form>
+    <br>
+    <% for( let chat of chats ) { %>
+       <div class="chat">
+        <p>From: <%= chat.from %></p>
+        <div class="message">
+          <p><%= chat.msg %></p>
+          <form method="get" action="/chats/<%= chat._id%>/edit">
+             <button type="submit" >Edit Chat</button>
+          </form>
+          <br>
+          <form method="post" action="/chats/<%= chat._id %>?_method=DELETE">
+           <button type="submit" class="delete">Delete Chat</button>
+           </form>
+        </div>
+        <p>To: <%= chat.to %></p>
+        <p>Time : <%= chat.createdAt.toString().split(" ")[4] %></p>
+        <p>Date : <%= chat.createdAt.toString().split(" ").slice(1,4).join("-") %></p>
+        <p>Updated: <%= chat.updatedAt ? chat.updatedAt.toLocaleString() : "Not updated yet" %></p>
+
+
+       </div>
+    <% } %>
+    <script src="/app.js"></script>
+</body>
+</html>

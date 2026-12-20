@@ -1,0 +1,14 @@
+.chat {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 7px;
+  background-color: lavenderblush;
+  display: inline-block;
+}
+.message {
+  background-color: thistle;
+  padding: 5px;
+  margin-top: 5px;
+  border-radius: 15px;
+}
